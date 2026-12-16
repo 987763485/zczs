@@ -1,0 +1,2439 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>测评助手（CPZS）· 正式产品文档</title>
+  <meta name="description"
+    content="测评助手（CPZS）正式产品文档：面向网络安全等级保护测评师的桌面作业工作台，覆盖项目与测评系统管理、10 步测评作业流程、等保知识库同步、标准 2025 版报告生成与本地加密数据安全。" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("cpzs-docs-theme");
+        if (stored === "dark" || stored === "light") document.documentElement.dataset.theme = stored;
+      } catch (e) { }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --bg-2: #ece9e0;
+      --surface: #fffdf8;
+      --surface-2: #faf8f2;
+      --ink: #121417;
+      --ink-2: #3a414a;
+      --muted: #58606b;
+      --line: #ddd8cd;
+      --line-strong: #c8c1b2;
+      --primary-bg: #121417;
+      --primary-fg: #ffffff;
+      --accent: #1f4bd8;
+      --accent-2: #173aa7;
+      --accent-soft: #e8ecfa;
+      --ok: #157a4b;
+      --ok-soft: #e5f2ea;
+      --warn: #955606;
+      --warn-soft: #fbf0da;
+      --danger: #b3261e;
+      --danger-soft: #fbe8e6;
+      --hero: #0b0e14;
+      --hero-2: #111827;
+      --hero-ink: #f5f4ef;
+      --hero-muted: #aeb7c7;
+      --hero-line: rgba(255, 255, 255, 0.13);
+      --shadow: 0 1px 2px rgba(18, 20, 23, 0.04), 0 18px 44px -22px rgba(18, 20, 23, 0.28);
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 22px;
+      --wrap: 1180px;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c0f15;
+      --bg-2: #10141d;
+      --surface: #121722;
+      --surface-2: #171d2a;
+      --ink: #eef0f4;
+      --ink-2: #c2c9d4;
+      --muted: #909aa9;
+      --line: #252d3b;
+      --line-strong: #364258;
+      --primary-bg: #f1f2f4;
+      --primary-fg: #0c0f15;
+      --accent: #8aa5ff;
+      --accent-2: #b2c4ff;
+      --accent-soft: #1c2642;
+      --ok: #63d29b;
+      --ok-soft: #143425;
+      --warn: #f0b65a;
+      --warn-soft: #362812;
+      --danger: #ff8a80;
+      --danger-soft: #3a1716;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0c0f15;
+        --bg-2: #10141d;
+        --surface: #121722;
+        --surface-2: #171d2a;
+        --ink: #eef0f4;
+        --ink-2: #c2c9d4;
+        --muted: #909aa9;
+        --line: #252d3b;
+        --line-strong: #364258;
+        --primary-bg: #f1f2f4;
+        --primary-fg: #0c0f15;
+        --accent: #8aa5ff;
+        --accent-2: #b2c4ff;
+        --accent-soft: #1c2642;
+        --ok: #63d29b;
+        --ok-soft: #143425;
+        --warn: #f0b65a;
+        --warn-soft: #362812;
+        --danger: #ff8a80;
+        --danger-soft: #3a1716;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 50px -24px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      background: var(--primary-bg);
+      color: var(--primary-fg);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .wrap {
+      width: min(var(--wrap), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .preview-item>*,
+    .pillars>*,
+    .bento>* {
+      min-width: 0;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .eyebrow.light {
+      color: #a9bdff;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px) saturate(1.2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      display: block;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-text small {
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: color .18s, background .18s;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 7%, transparent);
+    }
+
+    .site-nav a.is-active {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .18s, transform .18s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--line-strong);
+    }
+
+    .icon-btn .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .icon-btn .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .icon-btn .icon-moon {
+      display: block;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .icon-btn .icon-sun {
+        display: none;
+      }
+
+      html:not([data-theme="light"]) .icon-btn .icon-moon {
+        display: block;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary-bg);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary-bg) 86%, var(--accent));
+    }
+
+    .btn-light {
+      background: #f5f4ef;
+      color: #0b0e14;
+    }
+
+    .btn-light:hover {
+      background: #ffffff;
+    }
+
+    .btn-ghost-dark {
+      color: #f5f4ef;
+      border-color: rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .4);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--line-strong);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .arrow {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero);
+      color: var(--hero-ink);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .052) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .052) 1px, transparent 1px);
+      background-size: 58px 58px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 85% at 68% 8%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(ellipse 90% 85% at 68% 8%, #000 0%, transparent 72%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 48% 42% at 78% 18%, rgba(68, 108, 255, .25), transparent 68%),
+        radial-gradient(ellipse 36% 34% at 10% 80%, rgba(53, 180, 138, .1), transparent 70%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 88px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--hero-muted);
+      letter-spacing: .04em;
+      border: 1px solid var(--hero-line);
+      background: rgba(255, 255, 255, .04);
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta b {
+      color: #c7d4ff;
+      font-weight: 600;
+    }
+
+    .hero-meta i {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .35);
+      display: inline-block;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #66d9a4;
+      box-shadow: 0 0 0 4px rgba(102, 217, 164, .14);
+    }
+
+    .hero h1 {
+      margin: 0 0 30px;
+      font-size: clamp(34px, 3.55vw, 48px);
+      line-height: 1.16;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      display: inline;
+    }
+
+    .hero h1 .grad {
+      color: #b8c9ff;
+      background: linear-gradient(96deg, #d7e0ff 0%, #9eb8ff 46%, #7fd6c0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lede {
+      color: var(--hero-muted);
+      font-size: 16.5px;
+      line-height: 1.85;
+      max-width: 56ch;
+      margin: 24px 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin: 38px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--hero-line);
+    }
+
+    .hero-facts div {
+      padding: 0 14px;
+      border-left: 1px solid var(--hero-line);
+    }
+
+    .hero-facts div:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero-facts dt {
+      font-size: 10.5px;
+      color: var(--hero-muted);
+      letter-spacing: .06em;
+      margin-bottom: 5px;
+    }
+
+    .hero-facts dd {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hero-ink);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-shot {
+      margin: 0;
+      padding: 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 40px 90px -32px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .12);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-shot img {
+      border-radius: 11px;
+      width: 100%;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .3);
+    }
+
+    .float-card {
+      position: absolute;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(14, 18, 28, .78);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .8);
+      display: grid;
+      gap: 2px;
+      min-width: 168px;
+    }
+
+    .float-card .float-k {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #9fb5ff;
+    }
+
+    .float-card strong {
+      font-size: 12.5px;
+      color: #f5f4ef;
+    }
+
+    .float-card small {
+      font-size: 10.5px;
+      color: #aeb7c7;
+    }
+
+    .float-a {
+      left: -24px;
+      bottom: 44px;
+    }
+
+    .float-b {
+      right: -18px;
+      top: 38px;
+    }
+
+    .hero-caption {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      padding: 0 0 26px;
+      font-size: 11.5px;
+      color: #7f899a;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 92px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      margin: 12px 0 14px;
+      font-size: clamp(30px, 3.8vw, 46px);
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .section-lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    /* Product intro */
+
+    .intro-copy p {
+      color: var(--ink-2);
+      line-height: 1.9;
+      margin: 0 0 16px;
+      max-width: none;
+    }
+
+    .intro-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 46px;
+    }
+
+    .pillar {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .flow-wrap {
+      margin-top: 42px;
+    }
+
+    .flow-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .flow-title h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .flow-title span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flow {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      counter-reset: step;
+    }
+
+    .flow li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 13px;
+      font-weight: 550;
+      min-width: 0;
+    }
+
+    .flow li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 3px 5px;
+      flex-shrink: 0;
+    }
+
+    .flow-report {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+    }
+
+    .flow-report strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-report span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Capabilities */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cap {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .cap:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .cap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cap-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .cap-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .cap h3 {
+      margin: 0 0 9px;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .cap p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .cap ul {
+      margin: auto 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .cap li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .cap li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .55em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cap-wide {
+      grid-column: 1 / -1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      padding: 22px 24px;
+    }
+
+    .cap-wide .cap-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .cap-wide-body {
+      min-width: 0;
+    }
+
+    .cap-wide-tag {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .cap-wide h3 {
+      margin: 0 0 6px;
+    }
+
+    .cap-wide p {
+      margin: 0;
+    }
+
+    /* Private node */
+    .node-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--hero-line);
+      background: linear-gradient(145deg, var(--hero) 0%, var(--hero-2) 100%);
+      color: var(--hero-ink);
+      padding: 46px;
+      box-shadow: var(--shadow);
+    }
+
+    .node-panel::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -140px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31, 75, 216, 0.28), rgba(31, 75, 216, 0) 68%);
+      pointer-events: none;
+    }
+
+    .node-head {
+      position: relative;
+      z-index: 1;
+      max-width: none;
+      margin-bottom: 30px;
+    }
+
+    .node-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+      margin-bottom: 12px;
+    }
+
+    .node-head h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.16;
+      letter-spacing: -0.035em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .node-head p {
+      margin: 0;
+      color: var(--hero-muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .node-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .node-feature {
+      border: 1px solid var(--hero-line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 22px;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .node-feature:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .node-feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .node-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--hero-line);
+      color: var(--hero-ink);
+    }
+
+    .node-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--hero-muted);
+    }
+
+    .node-feature h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .node-feature p {
+      margin: 0;
+      color: var(--hero-muted);
+      font-size: 12.8px;
+      line-height: 1.75;
+    }
+
+    /* Preview */
+    .preview-list {
+      display: grid;
+      gap: 78px;
+    }
+
+    .preview-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .preview-item.reverse {
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    }
+
+    .preview-item.reverse .shot-copy {
+      order: -1;
+    }
+
+    .shot-frame {
+      margin: 0;
+    }
+
+    .shot-window {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 7px;
+      background: var(--surface-2);
+      box-shadow: var(--shadow);
+    }
+
+    .shot-window img {
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      background: #fff;
+    }
+
+    .shot-frame figcaption {
+      margin-top: 11px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shot-copy .step-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .1em;
+    }
+
+    .shot-copy h3 {
+      margin: 10px 0 12px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .shot-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .shot-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .shot-points li {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .shot-points li::before {
+      content: "✓";
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .shot-pair {
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Download */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .download-grid>* {
+      min-width: 0;
+    }
+
+    .download-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .download-card.pending {
+      background: var(--surface-2);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .download-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .download-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .download-card.pending .download-icon {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .download-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    .download-status.available {
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 32%, var(--line));
+      background: color-mix(in srgb, var(--ok) 10%, transparent);
+    }
+
+    .download-card h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.025em;
+    }
+
+    .download-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13.3px;
+      line-height: 1.8;
+    }
+
+    .download-actions {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--primary-bg);
+      color: var(--primary-fg);
+      border: 1px solid var(--primary-bg);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.4;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-1px);
+      opacity: .9;
+    }
+
+    .download-btn.disabled {
+      background: var(--surface);
+      color: var(--muted);
+      border-color: var(--line);
+      cursor: not-allowed;
+      transform: none;
+      opacity: 1;
+    }
+
+    .download-url {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+    }
+
+    .download-meta {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .download-meta li {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+
+    .download-card.pending .download-meta li {
+      background: var(--surface);
+    }
+
+    /* Notices */
+    .notices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .notice-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .notice-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .notice-badge {
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .notice-card h3 {
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    .notice-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .notice-card p+p {
+      margin-top: 8px;
+    }
+
+    .notice-card strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--hero);
+      color: var(--hero-ink);
+      padding: 52px 0 26px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hero-line);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .footer-brand small {
+      display: block;
+      font-size: 11px;
+      color: var(--hero-muted);
+      margin-top: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--hero-muted);
+      text-decoration: none;
+      font-size: 12.5px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      font-size: 11.5px;
+      color: #818b9c;
+    }
+
+    .footer-bottom a {
+      color: #aeb7c7;
+      text-decoration: none;
+    }
+
+    .footer-beian {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      padding-top: 16px;
+      font-size: 12px;
+      color: #818b9c;
+    }
+
+    .footer-beian a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #818b9c;
+      text-decoration: none;
+    }
+
+    .footer-beian a:hover {
+      color: #fff;
+    }
+
+    .footer-beian img {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    /* Reveal */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .js .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .site-nav a {
+        padding: 7px 8px;
+        font-size: 12.5px;
+      }
+
+      .float-a,
+      .float-b {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-visual {
+        max-width: 760px;
+      }
+
+      .hero-caption {
+        text-align: left;
+      }
+
+      .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .preview-item,
+      .preview-item.reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .preview-item.reverse .shot-copy {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 12px 24px 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .25);
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .site-nav a {
+        padding: 10px 10px;
+        font-size: 13px;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .download-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .notices-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    @media (max-width: 1080px) {
+      .node-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(var(--wrap), calc(100% - 32px));
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .hero-inner {
+        padding: 54px 0 34px;
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 8.6vw, 38px);
+      }
+
+      .hero-lede {
+        font-size: 15px;
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 18px;
+      }
+
+      .hero-facts div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .pillars {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow li {
+        font-size: 12.5px;
+        padding: 10px;
+      }
+
+      .flow-report {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .bento {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .node-panel {
+        padding: 28px 20px;
+      }
+
+      .node-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .node-feature {
+        min-height: 0;
+      }
+
+      .cap {
+        min-height: 0;
+      }
+
+      .cap-wide {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 14px;
+      }
+
+      .section-title {
+        font-size: clamp(28px, 8vw, 36px);
+      }
+
+      .brand-text small {
+        display: none;
+      }
+
+      .hero-meta {
+        font-size: 10px;
+      }
+
+      .footer-beian {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="测评助手 CPZS 产品文档首页">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/icon.svg" alt="" width="35" height="35" />
+        </span>
+        <span class="brand-text">
+          <strong>测评助手 <span class="mono" style="font-weight:500;color:var(--muted)">CPZS</span></strong>
+          <small>正式产品文档 · v1.0.0</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="产品文档导航">
+        <a href="#product">产品介绍</a>
+        <a href="#capabilities">核心能力</a>
+        <a href="#private-node">私有节点</a>
+        <a href="#preview">界面预览</a>
+        <a href="#install">下载安装</a>
+        <a href="#notices">注意事项</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色或浅色模式" title="切换主题">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8 8.4 8.4 0 1 0 20.2 14.2Z" />
+          </svg>
+        </button>
+        <a class="btn btn-sm btn-primary" href="#install">立即下载</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false"
+          aria-controls="site-nav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <h1 id="hero-title">
+          <span>把等保测评的每一步，</span><span class="grad">落在同一条可追溯的流水线上。</span>
+        </h1>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="hero-meta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <b>自由开放的软件</b>
+              <i aria-hidden="true"></i>
+              <span>正式产品文档</span>
+              <i aria-hidden="true"></i>
+              <span>v1.0.0</span>
+            </div>
+            <p class="hero-lede">
+              测评助手（CPZS）是面向网络安全等级保护测评师的桌面作业工作台，测评助手客户端是一款自由开放的软件，可自由下载、安装与使用。<br />
+              项目数据始终保存在使用者本机。以项目为聚合根、以测评系统为作业数据归属，把项目概述、现场核查、安全问题、整体测评、测评结论与标准
+              测评报告串起来，让每一次判定都有来源、每一份报告都可回溯。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="#preview">查看界面预览 <svg class="arrow" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg></a>
+              <a class="btn btn-ghost-dark" href="#install">下载安装</a>
+            </div>
+            <dl class="hero-facts">
+              <div>
+                <dt>作业流程</dt>
+                <dd>10 步 + 测评报告</dd>
+              </div>
+              <div>
+                <dt>数据存储</dt>
+                <dd>本地加密存储</dd>
+              </div>
+              <div>
+                <dt>报告模板</dt>
+                <dd>标准测评报告导出</dd>
+              </div>
+              <div>
+                <dt>等保知识库</dt>
+                <dd>私有节点统一维护</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="hero-visual reveal">
+            <figure class="hero-shot">
+              <img src="assets/screenshots/workbench-overview.png" width="1440" height="900"
+                alt="测评助手项目总览界面：展示项目总数、测评系统数、临期与逾期 KPI、最近测评系统、测评系统状态统计与等级分布" fetchpriority="high" />
+            </figure>
+            <div class="float-card float-a" aria-hidden="true">
+              <span class="float-k">离线客户端</span>
+              <strong>本地作业，无需联网</strong>
+              <small>项目数据保存在本机 · 按测评系统归属</small>
+            </div>
+            <div class="float-card float-b" aria-hidden="true">
+              <span class="float-k">数据全链路加密</span>
+              <strong>本地存储与传输全程加密</strong>
+              <small>作业数据加密保存 · 节点通信加密保护</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product introduction -->
+    <section id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:24px">
+            <div class="eyebrow">01 · 产品介绍</div>
+            <h2 class="section-title" id="product-title">从立项资料，到可交付的 2025 版报告</h2>
+            <p class="section-lede">
+              等保测评的难点不只在现场核查，更在于资料、指标、判定、风险、结论与报告之间的一致性。测评助手把分散在表格与文档里的作业收敛到一个桌面工作台，用同一份测评系统数据驱动整条链路。
+            </p>
+          </div>
+          <div class="intro-copy">
+            <p>产品以「项目 →
+              测评系统」两级组织数据：项目承载客户、经理与截止日期，测评系统承载系统名称、备案编号、等级、扩展要求与全部测评作业数据。每个测评系统拥有独立指标快照、资产台账、核查记录、风险、整改与测评结论，互不干扰。
+            </p>
+            <p>项目概述、网络结构、资产收集、现场核查、漏洞扫描、渗透测试、安全措施、安全问题、整体测评、测评结论组成 10
+              步流程，测评报告作为固定菜单紧随测评结论之后。归档以测评系统为单位核定，全部测评系统归档后项目自动归档。</p>
+            <p>客户端本地保存项目数据并加密存储；接入私有节点后，可使用局域网协作、统一知识库管理、大模型辅助测评与文档合规性审计，报告由私有节点按标准 2025
+              版模板生成并签名，客户端完成核验后按需下载。测评助手以自由开放的软件形式发布，不设门槛，供测评师自由获取与使用。
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <div class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+                <circle cx="18" cy="17" r="2.2" />
+              </svg></div>
+            <h3>一条主线</h3>
+            <p>10 步作业流程共享项目与测评系统上下文；字段一次录入，核查、安全措施、安全问题、整体测评与结论复用，减少重复搬运。</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="14" rx="2.5" />
+                <path d="M8 10h8M8 14h5" />
+              </svg></div>
+            <h3>本地可信</h3>
+            <p>项目、测评系统、附件与报告记录保存在本机加密存储；支持版本升级自动备份、系统级备份恢复与口令加密的 <code>.cpzs</code> 携带方式。</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8" />
+                <path
+                  d="M4.4 9.5h15.2M4.4 14.5h15.2M12 4c2.3 2.2 3.5 5 3.5 8s-1.2 5.8-3.5 8c-2.3-2.2-3.5-5-3.5-8S9.7 6.2 12 4Z" />
+              </svg></div>
+            <h3>服务协同</h3>
+            <p>接入私有节点即可获得局域网协作、统一知识库管理、大模型辅助测评与文档合规性审计能力；未连接私有节点时，客户端仍可离线完成本地作业。</p>
+          </article>
+        </div>
+
+        <div class="flow-wrap reveal">
+          <div class="flow-title">
+            <h3>测评作业流程</h3>
+            <span>按测评系统独立存储 · 统一标题栏保存 · 支持自动保存</span>
+          </div>
+          <ol class="flow" aria-label="10 步测评作业流程">
+            <li>项目概述</li>
+            <li>网络结构</li>
+            <li>资产收集</li>
+            <li>现场核查</li>
+            <li>漏洞扫描</li>
+            <li>渗透测试</li>
+            <li>安全措施</li>
+            <li>安全问题</li>
+            <li>整体测评</li>
+            <li>测评结论</li>
+          </ol>
+          <div class="flow-report">
+            <strong><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3.5h7l4 4v13H7z" />
+                <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
+              </svg> 测评报告（固定菜单）</strong>
+            <span>位于测评结论之后，不占步骤编号；承载报告设置、完成情况门禁、生成前置检查与生成记录。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="section-soft" aria-labelledby="cap-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">02 · 核心能力</div>
+          <h2 class="section-title" id="cap-title">围绕测评生产链路设计，不只是一个填表工具</h2>
+          <p class="section-lede">从工作台总览到归档交付，每个模块都围绕「数据从哪来、如何判定、流向哪里」建立明确口径。</p>
+        </div>
+        <div class="bento">
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                </svg></div><span class="cap-num">01 / 管理</span>
+            </div>
+            <h3>项目与测评系统分层管理</h3>
+            <p>项目承载客户、经理与截止日期；测评系统承载定级、备案编号、指标集与扩展要求，并支持跨项目查看、列表 / 卡片视图与归档管理。</p>
+            <ul>
+              <li>客户单位主数据与项目生命周期</li>
+              <li>测评系统按对象归档，全部归档后项目自动归档</li>
+              <li>工作台总览：临期逾期、状态与等级分布、年度交付统计</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 5h14v5H5zM5 14h14v5H5z" />
+                  <path d="M9 7.5h6M9 16.5h6" />
+                </svg></div><span class="cap-num">02 / 作业</span>
+            </div>
+            <h3>十步作业流水线</h3>
+            <p>所有作业数据按测评系统归属，切换对象互不影响；多页签并行打开，修改后自动保存，切换步骤或目录前先落库。</p>
+            <ul>
+              <li>固定壳与竖向二级目录，结构一致可预期</li>
+              <li>底部符合率卡实时显示符合率、测评项、待整改与风险隐患</li>
+              <li>归档对象只读，避免误改已交付数据</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z" />
+                  <path d="M8 9h7M8 12.5h7M8 16h4" />
+                </svg></div><span class="cap-num">03 / 知识</span>
+            </div>
+            <h3>统一知识库管理</h3>
+            <p>客户端不内置知识库正文；接入私有节点并完成身份注册后，由私有节点统一管理、维护与分发等保知识库，客户端按需同步到本机独立加密存储。</p>
+            <ul>
+              <li>私有节点统一管理知识库内容、版本与分发</li>
+              <li>同步前先探测远端默认版本，新版本经弹窗确认后更新</li>
+              <li>客户端仅展示版本、统计数据与更新历史</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h10M4 18h7" />
+                  <path d="m16 15 2 2 4-4" />
+                </svg></div><span class="cap-num">04 / 核查</span>
+            </div>
+            <h3>现场核查与动态指标</h3>
+            <p>按指标快照与来源数据动态生成层面与核查目标：物理环境、计算环境与区域边界按资产 / 调查表行抽取，对象级层面直接判定。</p>
+            <ul>
+              <li>12 类资产分表与网络调查表驱动检查项</li>
+              <li>结果记录 + 判定同时填写方计完成；不适用须填理由</li>
+              <li>作业指导书、检查案例、列显示与仅显示未完成</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.5 19 6.5v5.2c0 4.4-2.9 7.5-7 8.8-4.1-1.3-7-4.4-7-8.8V6.5L12 3.5Z" />
+                  <path d="m9 12 2.1 2.1 4.1-4.2" />
+                </svg></div><span class="cap-num">05 / 风险</span>
+            </div>
+            <h3>漏洞扫描、渗透与问题闭环</h3>
+            <p>漏洞扫描按接入点登记并支持 Nessus / OpenVAS / CSV 导入；渗透测试独立登记过程与结果，共同进入安全问题候选。</p>
+            <ul>
+              <li>按测评指标合并核查风险，避免同指标重复列项</li>
+              <li>风险值修正公式、重大风险隐患自动命中 ∪ 手工标记</li>
+              <li>整改状态调整与整改事件留痕，来源失效仅隐藏不丢数据</li>
+            </ul>
+          </article>
+          <article class="cap reveal">
+            <div class="cap-top">
+              <div class="cap-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 19V5M5 19h14" />
+                  <path d="M8 15v-4M12 15V7M16 15v-6" />
+                </svg></div><span class="cap-num">06 / 结论</span>
+            </div>
+            <h3>整体测评与测评结论</h3>
+            <p>控制点间与区域间整体测评、整体测评结果汇总、安全状况描述与总体评价形成完整结论依据，并按统一口径计算得分。</p>
+            <ul>
+              <li>6 类合规红线规则实时计算，命中可定位相关步骤</li>
+              <li>综合得分展示结论、符合率、重大风险隐患与 10 层面扣分</li>
+              <li>核查问题汇总、扫描渗透问题汇总与整改建议</li>
+            </ul>
+          </article>
+          <article class="cap cap-wide reveal">
+            <div class="cap-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13.5a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.4 1.4" />
+                <path d="M14 10.5a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.4-1.4" />
+              </svg></div>
+            <div class="cap-wide-body">
+              <span class="cap-wide-tag">07 / 集成</span>
+              <h3>客户端开放 OpenAPI</h3>
+              <p>支持接入 OA、CRM、ERP、项目管理系统等流程管理软件，让测评数据与现有业务流程顺畅衔接。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private node -->
+    <section id="private-node" aria-labelledby="node-title">
+      <div class="wrap">
+        <div class="node-panel reveal">
+          <div class="node-head">
+            <div class="node-eyebrow">03 · PRIVATE NODE · 私有节点</div>
+            <h2 id="node-title">接入私有节点，扩展四项协同能力</h2>
+            <p>私有节点可部署在机构自有或指定服务环境。客户端保持本地优先与离线作业能力，接入后即可在局域网内获得局域网协作、统一知识库管理、大模型辅助测评与文档合规性审计能力。</p>
+          </div>
+          <div class="node-grid">
+            <article class="node-feature">
+              <div class="node-feature-top">
+                <span class="node-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                    <path d="M2 20a6 6 0 0 1 12 0" />
+                    <path d="M17 11a3 3 0 1 0 0-6" />
+                    <path d="M22 20a5 5 0 0 0-7-4.5" />
+                  </svg></span>
+                <span class="node-num">01</span>
+              </div>
+              <h3>局域网协作</h3>
+              <p>同一局域网内的测评人员可协同开展测评作业，围绕项目与测评系统共享进度，客户端数据仍按测评系统归属保存在本机。</p>
+            </article>
+            <article class="node-feature">
+              <div class="node-feature-top">
+                <span class="node-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z" />
+                    <path d="M8 7h8M8 11h8M8 15h5" />
+                  </svg></span>
+                <span class="node-num">02</span>
+              </div>
+              <h3>统一知识库管理</h3>
+              <p>等保知识库由私有节点集中维护、统一版本管理与分发，客户端按需同步最新内容并在本机独立加密存储。</p>
+            </article>
+            <article class="node-feature">
+              <div class="node-feature-top">
+                <span class="node-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5L4.5 11 10 9z" />
+                    <path d="M19 3v3M17.5 4.5h3" />
+                  </svg></span>
+                <span class="node-num">03</span>
+              </div>
+              <h3>大模型辅助测评</h3>
+              <p>结合私有节点提供的大模型能力，辅助测评分析、现场核查与报告编制，帮助测评人员提升作业效率与质量。</p>
+            </article>
+            <article class="node-feature">
+              <div class="node-feature-top">
+                <span class="node-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3.5h7l4 4v13H7z" />
+                    <path d="M14 3.5v4h4" />
+                    <path d="m9.5 14.5 2 2 3.5-3.8" />
+                  </svg></span>
+                <span class="node-num">04</span>
+              </div>
+              <h3>文档合规性审计</h3>
+              <p>对测评文档与报告内容开展合规性检查，辅助发现内容缺项与规范问题并定位整改方向。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section id="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">04 · 界面预览</div>
+          <h2 class="section-title" id="preview-title">来自当前版本的真实运行界面</h2>
+          <p class="section-lede">以下截图均采集自当前版本运行中的桌面客户端。界面使用虚构示例项目「示例云平台」，所有单位、人员、电话、编号与数据均非真实信息。</p>
+        </div>
+        <div class="preview-list">
+          <article class="preview-item reveal">
+            <figure class="shot-frame">
+              <div class="shot-window"><img src="assets/screenshots/workbench-overview.png" width="1440" height="900"
+                  loading="lazy" decoding="async" alt="项目总览页面：项目总数、测评系统数、整改与暂停、临期与逾期 KPI，以及最近测评系统、状态统计、等级分布和年度交付统计图表" />
+              </div>
+              <figcaption><span>图 01 · 项目总览</span><span>工作台 / 项目总览</span></figcaption>
+            </figure>
+            <div class="shot-copy">
+              <div class="step-label">WORKBENCH</div>
+              <h3>一屏掌握交付节奏</h3>
+              <p>工作台把需要立刻关注的事项放在最前面：临期与逾期、整改与暂停中的测评系统，以及最近更新的测评系统列表。</p>
+              <ul class="shot-points">
+                <li>按年度统计已归档测评系统的交付数量</li>
+                <li>状态环形分布与等级分布柱状图同步更新</li>
+                <li>全局搜索快速跳转项目、测评系统与客户单位</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="preview-item reverse reveal">
+            <figure class="shot-frame">
+              <div class="shot-window"><img src="assets/screenshots/onsite-check.png" width="1440" height="900"
+                  loading="lazy" decoding="async" alt="现场核查页面：左侧按安全层面与核查目标组织的树，右侧表格逐项展示测评指标、测评对象、测评实施与结果记录" /></div>
+              <figcaption><span>图 02 · 现场核查</span><span>测评流程 ④ / 现场核查</span></figcaption>
+            </figure>
+            <div class="shot-copy">
+              <div class="step-label">ON-SITE CHECK</div>
+              <h3>动态层面与核查目标，逐项判定</h3>
+              <p>核查树不写死层面，而是按测评系统已纳入的指标动态渲染。对象级层面直接选中，资产与区域调查表按来源抽取相应指标并展开到具体目标。</p>
+              <ul class="shot-points">
+                <li>逐项填写结果记录、判定与不适用理由，支持列显示与偏好记忆</li>
+                <li>仅显示未完成，快速定位尚未判定的资产</li>
+                <li>作业指导书与检查案例按等保知识库条目读取，支持本地模板优化</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="preview-item reveal">
+            <figure class="shot-frame">
+              <div class="shot-window"><img src="assets/screenshots/risk-analysis.png" width="1440" height="900"
+                  loading="lazy" decoding="async"
+                  alt="安全问题风险分析页面：左侧四个二级目录，右侧按测评指标、关联资产、问题来源、问题描述、整改建议、原始风险与关联威胁展示风险总览表" /></div>
+              <figcaption><span>图 03 · 安全问题风险分析</span><span>测评流程 ⑧ / 安全问题</span></figcaption>
+            </figure>
+            <div class="shot-copy">
+              <div class="step-label">RISK ANALYSIS</div>
+              <h3>四个分析目录，一条风险闭环</h3>
+              <p>安全问题页按分析动作拆分为风险分析和评价、风险值修正、重大风险隐患、整改状态调整四个目录，每个目录使用贴合其任务的列结构。</p>
+              <ul class="shot-points">
+                <li>核查部分符合 / 不符合项与已验证漏洞按来源幂等生成候选</li>
+                <li>同一测评指标的多条核查记录合并为一条风险</li>
+                <li>重大隐患统一为知识库触发项自动命中与手工标记的并集</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="preview-item reverse reveal">
+            <figure class="shot-frame">
+              <div class="shot-window"><img src="assets/screenshots/evaluation-compliance.png" width="1440" height="900"
+                  loading="lazy" decoding="async" alt="测评结论合规检查页面：显示阻断规则、警告规则、通过规则与测评结论计数，下方为 6 条红线规则表格与结论回写区域" /></div>
+              <figcaption><span>图 04 · 测评结论</span><span>测评流程 ⑩ / 合规检查</span></figcaption>
+            </figure>
+            <div class="shot-copy">
+              <div class="step-label">EVALUATION</div>
+              <h3>结论有规则可依据，结果可定位</h3>
+              <p>合规检查按当前核查、风险、资产与漏洞数据实时计算 6 类红线规则，命中时可定位到对应步骤。保存后将结论与符合率快照写回测评系统列表与项目摘要。</p>
+              <ul class="shot-points">
+                <li>综合得分展示测评结论、符合率与重大风险隐患</li>
+                <li>10 个安全层面扣分柱状图与不适用项清单</li>
+                <li>核查问题汇总、扫描渗透问题汇总与成本分组整改建议</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="preview-item reveal">
+            <figure class="shot-frame">
+              <div class="shot-window"><img src="assets/screenshots/report-settings.png" width="1440" height="502"
+                  loading="lazy" decoding="async"
+                  alt="测评报告页面：报告设置展示被测对象名称、报告编号、被测单位、测评单位、报告时间与本年度测评次数，下方展示完成情况门禁 6 项核定全部完成" /></div>
+              <figcaption><span>图 05 · 测评报告</span><span>固定菜单 / 测评报告</span></figcaption>
+            </figure>
+            <div class="shot-copy">
+              <div class="step-label">REPORT</div>
+              <h3>2025 版报告，由私有节点生成并签名</h3>
+              <p>报告固定位于测评结论之后，不占步骤编号。报告编号按备案证明编号、年份、机构代码与年度测评次数四组只读派生，被测单位与测评单位取自基本信息表。</p>
+              <ul class="shot-points">
+                <li>完成情况门禁 6 项核定全部通过后方可提交生成</li>
+                <li>私有节点连接、本机身份、身份激活、节点受信、报告设置与单位信息六项前置检查</li>
+                <li>生成记录支持按需下载、失败重试与删除；客户端不伪造文件</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="install" class="section-soft" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">05 · 下载安装</div>
+          <h2 class="section-title" id="install-title">自由开放的软件，下载安装</h2>
+          <p class="section-lede">本软件为自由开放的软件，提供 macOS、Windows 与 Linux 桌面客户端，可自由下载、安装与使用。当前可下载 macOS 与 Windows 版本，Linux
+            版本正在准备中，待发布后开放下载地址。</p>
+        </div>
+        <div class="download-grid">
+          <article class="download-card reveal">
+            <div class="download-top">
+              <span class="download-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M2 20h20M8 16v4M16 16v4" />
+                </svg>
+              </span>
+              <span class="download-status available">当前可下载</span>
+            </div>
+            <h3>macOS</h3>
+            <p>适用于 macOS（Apple Silicon）。下载后按系统提示完成安装，首次启动即可进入本机工作台并载入虚构示例项目。</p>
+            <div class="download-actions">
+              <a class="download-btn" href="release/CPZS-1.0.0-macOS-arm64.dmg" download>下载 macOS 版本</a>
+              <code class="download-url">release/CPZS-1.0.0-macOS-arm64.dmg</code>
+            </div>
+            <ul class="download-meta">
+              <li>版本 v1.0.0</li>
+              <li>Apple Silicon</li>
+              <li>已开放下载</li>
+            </ul>
+          </article>
+
+          <article class="download-card reveal">
+            <div class="download-top">
+              <span class="download-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
+                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
+                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
+                </svg>
+              </span>
+              <span class="download-status available">当前可下载</span>
+            </div>
+            <h3>Windows</h3>
+            <p>适用于 Windows 10 / 11（64 位）。下载后运行安装程序并按提示完成安装，首次启动自动创建本机数据目录。</p>
+            <div class="download-actions">
+              <a class="download-btn" href="release/CPZS-1.0.0-Windows-x64-Setup.exe" download>下载 Windows 版本</a>
+              <code class="download-url">release/CPZS-1.0.0-Windows-x64-Setup.exe</code>
+            </div>
+            <ul class="download-meta">
+              <li>版本 v1.0.0</li>
+              <li>Windows x64</li>
+              <li>已开放下载</li>
+            </ul>
+          </article>
+
+          <article class="download-card pending reveal">
+            <div class="download-top">
+              <span class="download-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="m7 9 3 3-3 3M13 15h4" />
+                </svg>
+              </span>
+              <span class="download-status">待发布</span>
+            </div>
+            <h3>Linux</h3>
+            <p>Linux 版本正在准备中，待正式发布后在本页开放下载地址。发布前可使用 macOS 或 Windows 版本完成本地作业。</p>
+            <div class="download-actions">
+              <span class="download-btn disabled" aria-disabled="true">Linux 版本待发布</span>
+              <code class="download-url">下载地址待发布后开放</code>
+            </div>
+            <ul class="download-meta">
+              <li>版本 v1.0.0</li>
+              <li>Linux x64</li>
+              <li>待发布</li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Notices -->
+    <section id="notices" class="section-soft" aria-labelledby="notices-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">06 · 注意事项</div>
+          <h2 class="section-title" id="notices-title">使用前请了解这些边界与约束</h2>
+          <p class="section-lede">为保障作业数据准确、报告合规与设备安全，请在使用前阅读以下说明。</p>
+        </div>
+        <div class="notices-grid">
+          <article class="notice-card reveal">
+            <div class="notice-card-head"><span class="notice-badge"><svg width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <path d="M8 9h8M8 13h5" />
+                </svg></span>
+              <h3>运行环境与交付方式</h3>
+            </div>
+            <p>本软件为自由开放的软件，当前提供 macOS 与 Windows 客户端下载，Linux 版本待发布；客户端不提供在线自动更新，请从本页获取最新版本。</p>
+          </article>
+          <article class="notice-card reveal">
+            <div class="notice-card-head"><span class="notice-badge"><svg width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z" />
+                  <path d="M8 9h7M8 12.5h5" />
+                </svg></span>
+              <h3>等保知识库</h3>
+            </div>
+            <p>客户端不内置等保知识库正文，必须连接私有节点并完成本机身份注册后同步获取。客户端不提供知识库条目、测评单元的浏览或编辑入口，内容由私有节点管理后台统一维护与发布。</p>
+          </article>
+          <article class="notice-card reveal">
+            <div class="notice-card-head"><span class="notice-badge"><svg width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="10" width="15" height="10" rx="2" />
+                  <path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+                </svg></span>
+              <h3>数据安全与备份</h3>
+            </div>
+            <p>本地数据、等保知识库与备份均依赖当前设备环境；请开启操作系统全盘加密，并将 <code>~/.CPZS/backups</code> 作为敏感文件妥善保管。备份中含本机主体信息。</p>
+          </article>
+          <article class="notice-card reveal">
+            <div class="notice-card-head"><span class="notice-badge"><svg width="15" height="15" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 19V5M5 19h14" />
+                  <path d="M8 15v-4M12 15V7M16 15v-6" />
+                </svg></span>
+              <h3>业务口径与责任</h3>
+            </div>
+            <p>合规规则、风险计算公式与报告派生结果依据当前数据实时计算，归档前仍应由测评人员复核；局域网协作需接入私有节点。软件不提供签批流转，报告签字栏由人工手签。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/icon.svg" alt="" width="35" height="35" />
+          </span>
+          <div>
+            <strong>测评助手（CPZS）</strong>
+            <small>面向网络安全等级保护测评师的桌面作业工作台</small>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="#product">产品介绍</a>
+          <a href="#private-node">私有节点</a>
+          <a href="#preview">界面预览</a>
+          <a href="#install">下载安装</a>
+          <a href="mailto:987763485@qq.com">联系邮箱：987763485@qq.com</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>测评助手（CPZS）为自由开放的软件，可自由下载、安装与使用。本页截图均为当前版本实际运行界面，示例数据全部虚构。</span>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <div class="footer-beian">
+        <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer">
+          <img alt="网安" loading="lazy" width="18" height="18" decoding="async"
+            src="https://beian.mps.gov.cn/img/logo01.dd7ff50e.png" />
+          陕公网安备61019602000426号
+        </a>
+        <a href="http://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2024036140号</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // Theme toggle
+      var themeBtn = document.getElementById("theme-toggle");
+      function currentTheme() {
+        if (root.dataset.theme) return root.dataset.theme;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = currentTheme() === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try { localStorage.setItem("cpzs-docs-theme", next); } catch (e) { }
+        });
+      }
+
+      // Mobile menu
+      var menuBtn = document.getElementById("menu-toggle");
+      var nav = document.getElementById("site-nav");
+      if (menuBtn && nav) {
+        function setMenu(open) {
+          nav.classList.toggle("open", open);
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+        }
+        menuBtn.addEventListener("click", function () {
+          setMenu(!nav.classList.contains("open"));
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") setMenu(false);
+        });
+      }
+
+      // Copy buttons
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "已复制";
+            setTimeout(function () { btn.textContent = old; }, 1600);
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+          } else {
+            fallback(text, done);
+          }
+        });
+      });
+      function fallback(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { }
+        document.body.removeChild(ta);
+      }
+
+      // Reveal on scroll
+      var revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+        revealItems.forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        revealItems.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      // Active nav link
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[href^='#']"));
+      var sections = navLinks.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+      }).filter(Boolean);
+      if ("IntersectionObserver" in window && sections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = "#" + entry.target.id;
+            navLinks.forEach(function (link) {
+              var active = link.getAttribute("href") === id;
+              link.classList.toggle("is-active", active);
+              if (active) link.setAttribute("aria-current", "true");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
+        sections.forEach(function (sec) { navObserver.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+
+</html>
